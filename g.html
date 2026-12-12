@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Games</title>
+    <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+        :root {
+            --bg-body: #121212;
+            --bg-card: #1e1e1e;
+            --accent: #4ade80;
+            --text-main: #ffffff;
+            --text-dim: #a1a1aa;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            cursor: url(https://dash.learnenglishinmerton.org/stuff/icons/cursor.png), default!important
+        }
+
+        #main-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            overflow-y: auto;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 3px;
+            color: #4ade80;
+        }
+
+        #game-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.25rem;
+            justify-content: center;
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .game-btn {
+            background-color: var(--bg-card);
+            color: var(--text-main);
+            border: 1px solid #333;
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 12px;
+            cursor: url(https://dash.learnenglishinmerton.org/stuff/icons/pointer.png), default!important;
+            transition: all 0.2s ease;
+            min-width: 180px;
+            text-align: center;
+        }
+
+        .game-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: translateY(-3px);
+            background-color: #252525;
+        }
+
+        /* Player UI */
+        #player-view {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #000;
+            z-index: 100;
+            flex-direction: column;
+        }
+
+        .player-header {
+            background-color: var(--bg-card);
+            padding: 0.6rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #333;
+        }
+
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+            cursor: url(https://dash.learnenglishinmerton.org/stuff/icons/pointer.png), default!important;
+        }
+
+        .control-btn {
+            background: none;
+            border: none;
+            color: #ffffff;
+            cursor: pointer;
+            padding: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            cursor: url(https://dash.learnenglishinmerton.org/stuff/icons/pointer.png), default!important;
+        }
+
+        .control-btn:hover {
+            opacity: 0.7;
+            color: var(--accent);
+        }
+
+        .close-icon {
+            font-size: 2rem;
+            font-weight: 400;
+            line-height: 1;
+            cursor: url(https://dash.learnenglishinmerton.org/stuff/icons/pointer.png), default!important
+        }
+
+        #embed-wrapper {
+            flex: 1;
+            display: flex;
+        }
+
+        embed {
+            flex: 1;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .status-footer {
+            background-color: var(--bg-card);
+            color: var(--text-dim);
+            padding: 0.5rem 1.5rem;
+            font-size: 0.75rem;
+            border-top: 1px solid #333;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="main-container">
+        <h1>Games</h1>
+        <!-- <h4>Too lazy to add a lot of games but i will add the most popular ones I see</h4> -->
+        <div id="game-grid"></div>
+    </div>
+
+    <div id="player-view">
+        <div class="player-header">
+            <span id="current-game-name" style="font-weight: 600;">Game Name</span>
+            <div class="header-controls">
+                <!-- Fullscreen SVG Icon -->
+                <button class="control-btn" onclick="toggleFullscreen()" title="Fullscreen Game">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                    </svg>
+                </button>
+                <!-- Close Icon -->
+                <button class="control-btn" onclick="closeGame()" title="Close Menu">
+                    <span class="close-icon">&times;</span>
+                </button>
+            </div>
+        </div>
+        <div id="embed-wrapper"></div>
+        <div class="status-footer">I recommend fullscreening due to the ungodly amount of navbars</div>
+    </div>
+
+    <script>
+        const games = [
+                { name: "Stickman and Guns", url: "assets/s-a-g.html" },
+                { name: "COD Zombies", url: "https://nzp.gay" },
+                { name: "Slope", url: "https://mathadventure1.github.io/slope/slope/index.html" },
+                { name: "Crazy Cattle 3D", url: "https://zxsgames.vip/g/crazycattle.html" },
+                { name: "Drive Mad", url: "https://ubg365.github.io/drive-mad/play.html" },
+                { name: "Bloxorz", url: "https://ad-freegames.github.io/flash/game/bloxorz.html" },
+                { name: "Granny", url: "https://app-259805.games.s3.yandex.net/259805/fadb3yakgje68vxwmy7a1khmb3vj9vxc_brotli/index.html?sdk=%2Fsdk%2F_%2Fv2.97c96d6acac215f69e1d.js#origin=https%3A%2F%2Fyandex.com&app-id=259805&device-type=desktop" },
+                { name: "Drive Mad", url: "https://geometry-games.online/assets/drive-mad" },
+                { name: "Slow Roads", url: "https://geometry-games.online/assets/slowroads/" },
+                { name: "Idle Breakout", url: "https://geometry-games.online/assets/idle-breakout/" },
+                { name: "Highway Racers", url: "https://dnrweqffuwjtx.cloudfront.net/games/2022/unity/highway-traffic/index.html" },
+                { name: "Block Blast", url: "assets/blockblast.html" },
+                { name: "ULTRAKILL", url: "assets/ultrakill.html" },
+                { name: "Pizza Tower", url: "https://theorytest.help/pages/game.html?g=/filesgx/Pizza%20Tower.html"},
+                { name: "Crazy Cattle", url: "https://geometry-games.online/assets/crazycattle3d/" },
+                { name: "Minecraft 1.12.2", url: "assets/1-12-2.html" },
+                { name: "Run 3", url: "assets/run3.html" },
+                { name: "Bloodmoney", url: "https://theorytest.help/pages/game.html?g=/filesgx/BLOODMONEY!.html" },
+                { name: "Angry Birds", url: "https://theorytest.help/pages/game.html?g=/filesgx/Angry%20Birds.html" },
+                { name: "Geometry Dash Lite", url: "assets/gdash.html" },
+                { name: "Geometry Dash 3D", url: "https://theorytest.help/pages/game.html?g=/gm/sunivbgaw98s2nmvao60lhqyhjh0es3f/" },
+                { name: "Cluster Rush", url: "https:/geometry-games.online/assets/cluster-rush/" },
+                { name: "Cookie Clicker", url: "assets/cookieclicker.html" },
+                { name: "Sketchbook", url: "https://geometry-games.online/assets/sketchbook-0.4//" },
+                { name: "Stickman Hook", url: "https://geometry-games.online/assets/stickman-hook/" },
+                { name: "BitLife", url: "https://geometry-games.online/assets/bitlife/" },
+                { name: "Slope", url: "https://geometry-games.online/assets/slope/" },
+                { name: "Basketball Stars", url: "https://geometry-games.online/assets/basketball-stars/" },
+                { name: "Tomb of the Mask", url: "https://geometry-games.online/assets/tomb-of-the-mask/" },
+                { name: "Drift Hunters", url: "https://geometry-games.online/assets/drift-hunters/" },
+                { name: "Greybox Testing", url: "https://geometry-games.online/assets/greybox/" },
+                { name: "Gunspin", url: "https://geometry-games.online/assets/gunspin/" },
+                { name: "Slime Rancher", url: "https://theorytest.help/pages/game.html?g=/filesgx/slime.html" },
+                { name: "Super Tunnel Rush", url: "https://23azostore.github.io/s3/super-tunnel-rush" },
+                { name: "Sandspiel", url: "https://sandspiel.club" },
+                { name: "FNAW", url: "https://g.deev.is/fnaw" },
+
+        ];
+
+        const grid = document.getElementById('game-grid');
+        const playerView = document.getElementById('player-view');
+        const wrapper = document.getElementById('embed-wrapper');
+        const titleLabel = document.getElementById('current-game-name');
+
+        function openGame(game) {
+            titleLabel.innerText = game.name;
+            titleLabel.style.color = '#4ade80'; 
+            // Create the embed element
+            wrapper.innerHTML = `<embed id="active-game" src="${game.url}" type="text/html">`;
+            playerView.style.display = 'flex';
+        }
+
+        function closeGame() {
+            playerView.style.display = 'none';
+            wrapper.innerHTML = ''; 
+        }
+
+        function toggleFullscreen() {
+            const gameElement = document.getElementById('active-game');
+            if (!gameElement) return;
+
+            // Target ONLY the embed element for fullscreen
+            if (gameElement.requestFullscreen) {
+                gameElement.requestFullscreen();
+            } else if (gameElement.webkitRequestFullscreen) { /* Safari */
+                gameElement.webkitRequestFullscreen();
+            } else if (gameElement.msRequestFullscreen) { /* IE11 */
+                gameElement.msRequestFullscreen();
+            }
+        }
+
+        games.forEach(game => {
+            const btn = document.createElement('div');
+            btn.className = 'game-btn';
+            btn.innerText = game.name;
+            btn.onclick = () => openGame(game);
+            grid.appendChild(btn);
+        });
+    </script>
+</body>
+</html>

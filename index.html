@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clever | Portal</title>
+  <link rel="icon" href="https://resources.finalsite.net/images/f_auto,q_auto/v1689877141/mooreschoolscom/emadd6nvplrnh1vsswjf/Clever-Logo.jpg">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+    * {
+        font-family: 'Inter';
+        box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, sans-serif;
+      background: #0f0f0f;
+      color: #e0e0e0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow: hidden; 
+      cursor: url(https://dash.learnenglishinmerton.org/stuff/icons/cursor.png), default!important;
+      user-select: none;
+    }
+
+    #starCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    h1 {
+      color: #4ade80;
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      letter-spacing: 2px;
+      z-index: 1;
+      text-shadow: 0 0 15px rgba(74, 222, 128, 0.3);
+    }
+
+    .portal-container {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      justify-content: center;
+      flex-wrap: nowrap;
+      width: 100%;
+      max-width: 95vw;
+      z-index: 1;
+      cursor: url(https://dash.learnenglishinmerton.org/stuff/icons/pointer.png), pointer!important;
+    }
+
+    .portal-btn {
+      background: rgba(36, 36, 36, 0.8);
+      backdrop-filter: blur(5px);
+      color: #4ade80;
+      border: 1px solid #444;
+      padding: 1.2rem;
+      text-decoration: none;
+      border-radius: 12px;
+      text-align: center;
+      font-size: 1rem;
+      font-weight: 600;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 1;
+      width: 150px;
+      min-width: 100px;
+      cursor: url(https://dash.learnenglishinmerton.org/stuff/icons/pointer.png), pointer!important;
+    }
+    
+    .portal-btn:hover {
+      border-color: #4ade80;
+      background: rgba(74, 222, 128, 0.1);
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+      cursor: url(https://dash.learnenglishinmerton.org/stuff/icons/pointer.png), pointer!important;
+    }
+    
+    .icon { font-size: 2rem; }
+
+    #splash-display {
+      color: #4ade80;
+      font-size: 1rem;
+      font-weight: 500;
+      height: 1.5rem;
+      opacity: 0.8;
+      text-align: center;
+      cursor: url(https://dash.learnenglishinmerton.org/stuff/icons/pointer.png), pointer!important;
+      user-select: none;
+      max-width: 80%;
+      transition: 0.3s all ease;
+      display: inline-block;
+      z-index: 1;
+    }
+
+    #splash-display:hover {
+      opacity: 1;
+      transform: scale(1.1);
+      text-shadow: 0 0 12px rgba(74, 222, 128, 0.4);
+    }
+
+    /* --- IFRAME OVERLAY SYSTEM --- */
+    #content-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #1a1a1a;
+      z-index: 100;
+      display: none; /* Hidden by default */
+      flex-direction: column;
+    }
+
+    #overlay-header {
+      background: #242424;
+      padding: 10px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #4ade80;
+    }
+
+    .close-btn {
+      background: #1a1a1a;
+      color: #ffffff;
+      border: 2px solid #1a1a1a;
+      padding: 5px 15px;
+      border-radius: 5px;
+      font-weight: bold;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.2s all ease;
+    }
+
+    .close-btn:hover {
+      border: 2px solid #4ade80;
+      color: #4ade80;
+      cursor: url(https://dash.learnenglishinmerton.org/stuff/icons/pointer.png), pointer!important;
+    }
+
+    #app-frame {
+      flex-grow: 1;
+      border: none;
+      width: 100%;
+      height: 100%;
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="starCanvas"></canvas>
+
+  <h1>Vivid (wip)</h1>
+  
+  <div class="portal-container">
+    <a href="p.html" class="portal-btn embed-link">
+      <span class="icon">🌐</span>
+      Proxy
+    </a>
+    
+    <a href="g.html" class="portal-btn embed-link">
+      <span class="icon">🎮</span>
+      Games
+    </a>
+    
+    <a href="gg.html" class="portal-btn embed-link">
+      <span class="icon">📱</span>
+      Apps
+    </a>
+    
+    <a href="vm.html" class="portal-btn embed-link">
+      <span class="icon">🖥️</span>
+      VM
+    </a>
+
+    <a href="chat.html" class="portal-btn embed-link">
+      <span class="icon">💬</span>
+      Chatroom
+    </a>
+  </div>
+
+  <div id="splash-display"></div>
+
+  <!-- Hidden Embed Window -->
+  <div id="content-overlay">
+    <div id="overlay-header">
+      <span id="overlay-title" style="color: #4ade80; font-weight: bold;">Loading...</span>
+      <button class="close-btn" onclick="closeFrame()">&times;</button>
+    </div>
+    <iframe id="app-frame" src=""></iframe>
+  </div>
+
+  <script>
+    window.addEventListener('beforeunload', function (event) {
+                event.preventDefault();
+                event.returnValue = '';
+                return 'Are you sure you want to leave? Any unsaved changes will be lost.';
+            });
+
+      // --- IFRAME CONTROLLER ---
+    const overlay = document.getElementById('content-overlay');
+    const frame = document.getElementById('app-frame');
+    const title = document.getElementById('overlay-title');
+
+    document.querySelectorAll('.embed-link').forEach(link => {
+      link.addEventListener('click', function(e) {
+        e.preventDefault(); 
+        const url = this.getAttribute('href');
+        
+        // This regex removes emojis/special symbols and extra spaces
+        const cleanName = this.innerText.replace(/[^\x00-\x7F]/g, "").trim();
+        
+        title.textContent = "Vivid // " + cleanName;
+        frame.src = url;
+        overlay.style.display = 'flex';
+      });
+    });
+
+    function closeFrame() {
+      overlay.style.display = 'none';
+      frame.src = ''; 
+    }
+
+
+    // --- STAR BACKGROUND LOGIC ---
+    const canvas = document.getElementById('starCanvas');
+    const ctx = canvas.getContext('2d');
+    let stars = [];
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    window.addEventListener('resize', resize);
+    resize();
+
+    class Star {
+      constructor() { this.reset(); }
+      reset() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.size = Math.random() * 1.5;
+        this.speed = Math.random() * 0.5 + 0.1;
+        this.opacity = Math.random();
+      }
+      update() {
+        this.y -= this.speed;
+        if (this.y < 0) { this.y = canvas.height; this.x = Math.random() * canvas.width; }
+      }
+      draw() {
+        ctx.fillStyle = `rgba(255, 255, 255, ${this.opacity})`;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function initStars() {
+      stars = [];
+      for (let i = 0; i < 150; i++) { stars.push(new Star()); }
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      stars.forEach(star => { star.update(); star.draw(); });
+      requestAnimationFrame(animate);
+    }
+
+    initStars();
+    animate();
+
+    // --- SPLASH LOGIC ---
+    const portalMessages = ["Bro can only play iready math games", "Is it still christmas?", "A green theme! What innovation!", "if someone leaks this file istg", "Stickman and guns is scary guys trust me", "My twin quyen is gonna win", "Jamaica we have a bobsled team", "Everyone say we buy stuff cheap like dirty old suzuki and rusted out jeep", "When hurricane come we climb into tree", "im typing these at 5 am instead of sleeping", "Mr Christmas!", "Noah Tongue", "I remember i saw all of you guys toddling around!!", "Guess i'll die", "It's christmas. OOOOOOOOOOOOOOO", "mrchristmas.com!!!!!!!!!!!!!!!!!!", "ts lowk pmo icl sybau", "500 cigarettes", "A fully functioning proxy and browser! All in an HTML web file! Such innovation!", "Roblox thought I was 9", "Do you want to build a granny", "Never play ARTHURS NIGHTMARE at 3 AM...", "Goat simulator is the goat", "Angry birds space plz vro 🙏🙏🙏", "So, what are your web designing skills for this occupation?", "bro what is this lame ahh movie", "abdul malik", "Did you know 1 in 2 people are gay? Well, I'm not gay. ...", "Noah tried to get me into steal a brainrot 🤓", "Calculus", "Remember, you can always use a magnet to shut off someones chromebook when they annoy you", "I LOVE getting 4 hours of sleep!", "My iphone passcode is 823892", "Grannys house", "Mr bui pls dont block downloads", "Finley lane so tuff", "I got shot", "Chevrolet fucking volt", "Dodge fucking dart", "dev can this load a bit faster", "Holy shit i'm hungry", "tung tung tung sahur", "is this tuff", "Damn is 😂🎉", "See, he's giving me threats", "Have you tried clicking me?", "splash message", "I-Tickle-Fat-Kids is tuff", "Do not share!", "This is Vivid", "Minecraft movie 2027", "Shut up you non-accelerated math fatass", "YES i'm going to add proxy links"];
+
+    function setRandomSplash() {
+      const display = document.getElementById('splash-display');
+      const randomIndex = Math.floor(Math.random() * portalMessages.length);
+      display.textContent = portalMessages[randomIndex];
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      setRandomSplash();
+      document.getElementById('splash-display').addEventListener('click', setRandomSplash);
+    });
+  </script>
+</body>
+</html>
