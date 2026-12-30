@@ -25,19 +25,19 @@
             height: 100vh;
             display: flex;
             flex-direction: column;
-            overflow: hidden;
-            cursor: url(https://dash.learnenglishinmerton.org/stuff/icons/cursor.png), default!important
+            overflow: auto;
         }
 
-        #main-container {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 2rem;
-            overflow-y: auto;
-        }
+#main-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 2rem;
+    overflow-y: auto;
+    min-height: 0;
+}
 
         h1 {
             font-size: 2.5rem;
@@ -63,7 +63,6 @@
             font-size: 1rem;
             font-weight: 600;
             border-radius: 12px;
-            cursor: url(https://dash.learnenglishinmerton.org/stuff/icons/pointer.png), default!important;
             transition: all 0.2s ease;
             min-width: 180px;
             text-align: center;
@@ -76,7 +75,6 @@
             background-color: #252525;
         }
 
-        /* Player UI */
         #player-view {
             display: none;
             position: fixed;
@@ -102,7 +100,6 @@
             display: flex;
             align-items: center;
             gap: 1.25rem;
-            cursor: url(https://dash.learnenglishinmerton.org/stuff/icons/pointer.png), default!important;
         }
 
         .control-btn {
@@ -115,7 +112,6 @@
             align-items: center;
             justify-content: center;
             transition: all 0.2s ease;
-            cursor: url(https://dash.learnenglishinmerton.org/stuff/icons/pointer.png), default!important;
         }
 
         .control-btn:hover {
@@ -127,7 +123,6 @@
             font-size: 2rem;
             font-weight: 400;
             line-height: 1;
-            cursor: url(https://dash.learnenglishinmerton.org/stuff/icons/pointer.png), default!important
         }
 
         #embed-wrapper {
@@ -169,7 +164,6 @@
                         <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
                     </svg>
                 </button>
-                <!-- Close Icon -->
                 <button class="control-btn" onclick="closeGame()" title="Close Menu">
                     <span class="close-icon">&times;</span>
                 </button>
@@ -181,44 +175,156 @@
 
     <script>
         const games = [
-                { name: "Stickman and Guns", url: "assets/s-a-g.html" },
-                { name: "COD Zombies", url: "https://nzp.gay" },
-                { name: "Slope", url: "https://mathadventure1.github.io/slope/slope/index.html" },
-                { name: "Crazy Cattle 3D", url: "https://zxsgames.vip/g/crazycattle.html" },
-                { name: "Drive Mad", url: "https://ubg365.github.io/drive-mad/play.html" },
-                { name: "Bloxorz", url: "https://ad-freegames.github.io/flash/game/bloxorz.html" },
-                { name: "Granny", url: "https://app-259805.games.s3.yandex.net/259805/fadb3yakgje68vxwmy7a1khmb3vj9vxc_brotli/index.html?sdk=%2Fsdk%2F_%2Fv2.97c96d6acac215f69e1d.js#origin=https%3A%2F%2Fyandex.com&app-id=259805&device-type=desktop" },
-                { name: "Drive Mad", url: "https://geometry-games.online/assets/drive-mad" },
-                { name: "Slow Roads", url: "https://geometry-games.online/assets/slowroads/" },
-                { name: "Idle Breakout", url: "https://geometry-games.online/assets/idle-breakout/" },
-                { name: "Highway Racers", url: "https://dnrweqffuwjtx.cloudfront.net/games/2022/unity/highway-traffic/index.html" },
-                { name: "Block Blast", url: "assets/blockblast.html" },
-                { name: "ULTRAKILL", url: "assets/ultrakill.html" },
-                { name: "Pizza Tower", url: "https://theorytest.help/pages/game.html?g=/filesgx/Pizza%20Tower.html"},
-                { name: "Crazy Cattle", url: "https://geometry-games.online/assets/crazycattle3d/" },
-                { name: "Minecraft 1.12.2", url: "assets/1-12-2.html" },
-                { name: "Run 3", url: "assets/run3.html" },
-                { name: "Bloodmoney", url: "https://theorytest.help/pages/game.html?g=/filesgx/BLOODMONEY!.html" },
-                { name: "Angry Birds", url: "https://theorytest.help/pages/game.html?g=/filesgx/Angry%20Birds.html" },
-                { name: "Geometry Dash Lite", url: "assets/gdash.html" },
-                { name: "Geometry Dash 3D", url: "https://theorytest.help/pages/game.html?g=/gm/sunivbgaw98s2nmvao60lhqyhjh0es3f/" },
-                { name: "Cluster Rush", url: "https:/geometry-games.online/assets/cluster-rush/" },
-                { name: "Cookie Clicker", url: "assets/cookieclicker.html" },
-                { name: "Sketchbook", url: "https://geometry-games.online/assets/sketchbook-0.4//" },
-                { name: "Stickman Hook", url: "https://geometry-games.online/assets/stickman-hook/" },
-                { name: "BitLife", url: "https://geometry-games.online/assets/bitlife/" },
-                { name: "Slope", url: "https://geometry-games.online/assets/slope/" },
-                { name: "Basketball Stars", url: "https://geometry-games.online/assets/basketball-stars/" },
-                { name: "Tomb of the Mask", url: "https://geometry-games.online/assets/tomb-of-the-mask/" },
-                { name: "Drift Hunters", url: "https://geometry-games.online/assets/drift-hunters/" },
-                { name: "Greybox Testing", url: "https://geometry-games.online/assets/greybox/" },
-                { name: "Gunspin", url: "https://geometry-games.online/assets/gunspin/" },
-                { name: "Slime Rancher", url: "https://theorytest.help/pages/game.html?g=/filesgx/slime.html" },
-                { name: "Super Tunnel Rush", url: "https://23azostore.github.io/s3/super-tunnel-rush" },
-                { name: "Sandspiel", url: "https://sandspiel.club" },
-                { name: "FNAW", url: "https://g.deev.is/fnaw" },
-
-        ];
+  { name: "Suggest a Game", url: "https://tally.so/r/peBQpP" },
+  { name: "Fancade", url: "https://play.fancade.com" },
+  { name: "Slope", url: "https://lonfro.github.io/SlopePlusWeb/index.html" },
+  { name: "Slope 2 Multiplayer", url: "https://roblox-unblock.github.io/r7/slope-2-multiplayer/" },
+  { name: "Death Run 3D", url: "https://roblox-unblock.github.io/r7/death-run-3d" },
+  { name: "PolyTrack", url: "https://gaming-escape.github.io/public/assets/games/poly-track/index.html" },
+  { name: "Slendrina: The Cellar", url: "https://greentidestack.github.io/slendrina-cellar-fork/index.html" },
+  { name: "Granny", url: "https://app-259805.games.s3.yandex.net/259805/fadb3yakgje68vxwmy7a1khmb3vj9vxc_brotli/index.html?sdk=%2Fsdk%2F_%2Fv2.97c96d6acac215f69e1d.js#origin=https%3A%2F%2Fyandex.com&app-id=259805&device-type=desktop" },
+  { name: "Granny Chapter 2", url: "https://cdn.myunblockedgames.com/games/granny-2/index.html" },
+  { name: "Granny 3", url: "https://playobsidian.com/cdn/assets/html/df22abbd-9c33-4cce-88f8-9533ac49e42e/1/index.html" },
+  { name: "Granny Forsaken (REAL)", url: "https://zulualphadeltadeltayankee.github.io/granny-forsaken/index.html" },
+  { name: "Granny Shooters", url: "https://glseries.net/assets/applications/content/shoot-granny/index.html" },
+  { name: "Sketchbook 0.4", url: "https://roblox-unblock.github.io/r8/sketchbook-04/" },
+  { name: "Cayley's Flight Simulator", url: "https://lauramionel.github.io/cayley-flight-simulator/" },
+  { name: "Baldis Basics", url: "https://www.3kh0-assets.silvereen.net/3kh0-assets/baldis-basics/" },
+  { name: "NZ:P COD Zombies", url: "https://nzp.gay" },
+  { name: "CraftMine", url: "https://1kh0.github.io/projects/craftmine/index.html" },
+  { name: "Super Tunnel Rush", url: "https://tunnelrushonline2.github.io/file/" },
+  { name: "Papery Planes", url: "https://rawcdn.githack.com/genizy/assets/main/papery-planes/" },
+  { name: "Tunnel Rush", url: "https://gnhustgames.org/tunnelrush-source" },
+  { name: "Tunnel Rush 2", url: "https://classroomlesson.github.io/basic-ruffle-player/html/tunnel_rush_2/index.html" },
+  { name: "Rage Quit Racer", url: "https://block-blast-pro.github.io/lesson83/lesson-2159" },
+  { name: "Idle Breakout", url: "https://3kh0.bitbucket.io/projects/idle-breakout/index.html" },
+  { name: "Idle Shark", url: "https://1kh0.github.io/projects/idle-shark/index.html" },
+  { name: "2048", url: "https://1kh0.github.io/projects/2048/index.html" },
+  { name: "Cut The Rope", url: "https://1kh0.github.io/projects/ctr/index.html" },
+  { name: "Krillion", url: "https://playdaily.org/krillion" },
+  { name: "Ducklings.io", url: "https://gr4ys0n.github.io/public/assets/games/ducklings-io/" },
+  { name: "Duck Life 3", url: "https://1kh0.github.io/projects/ducklife3/index.html" },
+  { name: "Learn to Fly", url: "https://1kh0.github.io/projects/learntofly/index.html" },
+  { name: "Cluster Rush", url: "https://roblox-unblock.github.io/r8/cluster-rush/" },
+  { name: "Hextris", url: "https://www.3kh0-assets.silvereen.net/3kh0-assets/hextris/" },
+  { name: "Wordle Unlimited", url: "https://mikhad.github.io/wordle/" },
+  { name: "Gameing", url: "https://windows96.net/system/apps/gameing/" },
+  { name: "Level Devil", url: "https://gaming-escape.github.io/public/assets/games/level-devil/index.html" },
+  { name: "Bacon May Die", url: "https://genizymath.github.io/iframe/268-f.html" },
+  { name: "Escape Road", url: "https://escaperoadx.github.io/escaperoad/index.html" },
+  { name: "Escape Road 2", url: "https://1games.io/game/escape-road-2" },
+  { name: "BitLife", url: "https://geography-lessons-16.pro/g4m3s/bl/game.html" },
+  { name: "Ballistic", url: "https://geography-lessons-16.pro/g4m3s/ballistic/game.html" },
+  { name: "Highway Traffic", url: "https://roblox-unblock.github.io/r7/highway-traffic" },
+  { name: "Highway Traffic 2", url: "https://gamebol.com/gamesource/Extreme_Car_Traffic_Racing/index.html" },
+  { name: "Traffic Racing", url: "https://roblox-unblock.github.io/play/furious-racing-3d.html" },
+  { name: "Minecraft 26.2", url: "https://eaglercraft-26-2-client.u2471966200.workers.dev/?=v0.6" },
+  { name: "Minecraft 1.12.2", url: "https://eaglercraft.q13x.com/1.12.2/wasm/" },
+  { name: "Minecraft 1.8.8", url: "https://gaming-escape.github.io/public/assets/games/eaglercraft/index.html" },
+  { name: "Bloxorz", url: "https://lite.3kh0.net/projects/bloxors/" },
+  { name: "Drift Boss", url: "https://prenite.tech/assets/projects/driftboss/index.html" },
+  { name: "Swerve", url: "https://1kh0.github.io/projects/swerve/index.html" },
+  { name: "Drift Hunters", url: "https://drift-hunters-unblock.github.io/game/iframe/drift-hunters-main/index.html" },
+  { name: "Shellshockers", url: "https://shellshock.io/" },
+  { name: "Krunker.io", url: "https://browserfps.com" },
+  { name: "Paper.io 2", url: "https://1kh0.github.io/projects/paperio2/index.html" },
+  { name: "Funny Shooter 2", url: "https://gaming-escape.github.io/public/assets/games/funny-shooter-2/index.html" },
+  { name: "Crazy Cattle 3D", url: "https://zxsgames.vip/g/crazycattle.html" },
+  { name: "Backrooms", url: "https://abc.cloudfree.jp/backrooms/index.html" },
+  { name: "Glass City", url: "https://cdn.ubgames.app/glass-city/" },
+  { name: "Basketball Stars", url: "https://1kh0.github.io/projects/basketball-stars/index.html" },
+  { name: "Blackjack", url: "https://www.yurk.com/games/black/" },
+  { name: "Geometry Dash Web Port", url: "https://gd-webport.pages.dev/" },
+  { name: "3Dash", url: "https://theorytest.help/gm/sunivbgaw98s2nmvao60lhqyhjh0es3f/index.html" },
+  { name: "Web Dashers", url: "https://web-dashers.github.io" },
+  { name: "Geometry Dash Lite", url: "https://gaming-escape.github.io/public/assets/games/geometry-dash/index.html" },
+  { name: "Geometry Vector (Wave)", url: "https://db2.mathevolve.com/2026/construct/329/geometry-vector/index.html" },
+  { name: "Crossy Road", url: "https://gaming-escape.github.io/public/assets/games/crossy-road/index.html" },
+  { name: "Doge Miner", url: "https://1kh0.github.io/projects/DogeMiner/index.html" },
+  { name: "Cookie Clicker", url: "https://a6936-19424025.cluster7.canvas-user-content.com/courses/6936~1014013/files/6936~19424025/course%20files/cookie%20clicker/index.html?download=1&inline=1" },
+  { name: "gimme the airpod", url: "https://iogamesweb.com/play/gimme-the-airpod/index.html" },
+  { name: "Basket Random", url: "https://roblox-unblock.github.io/r8/basket-random/" },
+  { name: "Soccer Random", url: "https://gaming-escape.github.io/public/assets/games/soccer-random/index.html" },
+  { name: "Volley Random", url: "https://gaming-escape.github.io/public/assets/games/volley-random/index.html" },
+  { name: "Doodle Jump", url: "https://1kh0.github.io/projects/doodle-jump/index.html" },
+  { name: "ULTRAKILL", url: "https://greentidestack.github.io/ultrakill-singlefile-webport/index.html" },
+  { name: "CirclO", url: "http://genizymath.github.io/iframe/274-f.html" },
+  { name: "CirclO 2", url: "https://geography-lessons-16.pro/g4m3s/circlo-2/game.html" },
+  { name: "FNAF 1", url: "https://geography-lessons-16.pro/g4m3s/fnaf/game.html" },
+  { name: "Run 3", url: "https://www.yurk.com/games/run3/" },
+  { name: "Big Tower Tiny Square", url: "https://1kh0.github.io/projects/btts/index.html" },
+  { name: "Dreadhead Parkour", url: "https://gr4ys0n.github.io/public/assets/games/dreadhead-parkour/" },
+  { name: "Going Balls", url: "https://block-blast-pro.github.io/lesson83/lesson-2122" },
+  { name: "Swingers", url: "https://block-blast-pro.github.io/lesson306/lesson-316" },
+  { name: "Jellotrix (Jelly Tetris)", url: "https://block-blast-pro.github.io/lesson85/lesson-2211/" },
+  { name: "n-gon", url: "https://1kh0.github.io/projects/n-gon/index.html" },
+  { name: "OvO", url: "https://geography-lessons-16.pro/g4m3s/ovo/game.html" },
+  { name: "OvO Dimensions", url: "https://geography-lessons-16.pro/g4m3s/ovo-dimensions/game.html" },
+  { name: "Minion Rush", url: "https://zz-games.github.io/minion-rush/index.html" },
+  { name: "Angry Birds", url: "https://gaming-escape.github.io/public/assets/games/angry-birds/" },
+  { name: "Angry Birds Space", url: "https://toastiest64.github.io/Space/index.html" },
+  { name: "Angry Birds Seasons", url: "https://toastiest64.github.io/Seasons/index.html" },
+  { name: "Angry Birds Star Wars", url: "https://toastiest64.github.io/Starwars/index.html" },
+  { name: "Vex 3", url: "https://gaming-escape.github.io/public/assets/games/vex-3/index.html" },
+  { name: "Vex 4", url: "https://gaming-escape.github.io/public/assets/games/vex-4/index.html" },
+  { name: "Vex 5", url: "https://gaming-escape.github.io/public/assets/games/vex-5/index.html" },
+  { name: "Vex 6", url: "https://1kh0.github.io/projects/vex6/index.html" },
+  { name: "Vex 7", url: "https://gaming-escape.github.io/public/assets/games/vex-7/index.html" },
+  { name: "A Dance of Fire and Ice", url: "https://roblox-unblock.github.io/r8/a-dance-of-fire-and-ice/" },
+  { name: "Burrito Bison", url: "https://roblox-unblock.github.io/r7/burrito-bison/" },
+  { name: "Among Us", url: "https://classwork-heaven.pages.dev/among-us/" },
+  { name: "Flappy Bird", url: "https://roblox-unblock.github.io/r8/flappy-bird-origin/" },
+  { name: "Subway Surfers", url: "https://geography-lessons-16.pro/g4m3s/subway-surfers/game.html" },
+  { name: "Stickman Hook", url: "https://geography-lessons-16.pro/g4m3s/stickman-hook/game.html" },
+  { name: "Blumgi Paintball", url: "https://gaming-escape.github.io/public/assets/games/blumgi-paintball/index.html" },
+  { name: "Blumgi Castle", url: "https://gaming-escape.github.io/public/assets/games/blumgi-castle/index.html" },
+  { name: "Sandspiel", url: "https://sandspiel.club" },
+  { name: "Tetris", url: "https://1kh0.github.io/projects/flashtetris/index.html" },
+  { name: "Worlds Hardest Game", url: "https://1kh0.github.io/projects/worlds-hardest-game/index.html" },
+  { name: "Worlds Hardest Game 2", url: "https://1kh0.github.io/projects/worlds-hardest-game-2/index.html" },
+  { name: "Retro Bowl", url: "https://1kh0.github.io/projects/retro-bowl/index.html" },
+  { name: "Chicken Merge 2", url: "https://gaming-escape.github.io/public/assets/games/chicken-merge-2/index.html" },
+  { name: "Bart Bash", url: "https://genizymath.github.io/iframe/775-fix.html" },
+  { name: "Bad Ice Cream", url: "http://genizymath.github.io/iframe/269-f.html" },
+  { name: "Chrome Dino", url: "https://3kh0.bitbucket.io/projects/chrome-dino/index.html" },
+  { name: "Buildnow.gg", url: "https://gr4ys0n.github.io/public/assets/games/BuildNowGG/index.html" },
+  { name: "Stickman and Guns", url: "https://redtide-stack.github.io/zeroOS-assets/stickmanguns.html" },
+  { name: "Eggy Car", url: "https://www.yurk.com/games/eggycar/" },
+  { name: "Fancade Car Crash", url: "https://play.fancade.com/5EE8E8D67D939591" },
+  { name: "Car Crash Test", url: "https://www.pacogames.com/game/car-crash-test/" },
+  { name: "Car Crash Test (Softbody)", url: "https://st.8games.net/10/8g/igra-krash-test-mashin-2/" },
+  { name: "Bank Robbery", url: "https://gr4ys0n.github.io/public/assets/games/bank-robbery/" },
+  { name: "Bank Robbery 2", url: "https://gr4ys0n.github.io/public/assets/games/bank-robbery-2/" },
+  { name: "Recoil", url: "https://roblox-unblock.github.io/r6/recoil/" },
+  { name: "Gobble", url: "https://gr4ys0n.github.io/public/assets/games/gobble/" },
+  { name: "SciFi Flight Simulator", url: "https://gamebol.com/gamesource/SciFi_Flight_Simulator/index.html" },
+  { name: "Ultimate Car Driving Game", url: "https://html-online-game.github.io/ultimate-car-driving/" },
+  { name: "Crazy Cars", url: "https://roblox-unblock.github.io/r4/crazy-cars/" },
+  { name: "Happy Wheels", url: "https://block-blast-pro.github.io/lesson83/lesson-2128" },
+  { name: "Drive Mad", url: "https://ducky443747.github.io/games/DriveMad/index.html" },
+  { name: "Drive Mad (Poki)", url: "https://ethanyo.freetls.fastly.net/misc/drive-mad/index.html" },
+  { name: "Drive Mad Mod", url: "https://play.fancade.com/63BA239C20C40BF3" },
+  { name: "Car Crash Test", url: "https://play.fancade.com/62164F1BE09DA5EB" },
+  { name: "Slow Roads", url: "https://slowroads.io" },
+  { name: "Monster Tracks", url: "https://mouse-practice.com/games/mp/mp08/g17/index.html" },
+  { name: "Google Snake Mods", url: "https://googlesnakemods.com/v/current/" },
+  { name: "Stack", url: "https://gaming-escape.github.io/public/assets/games/stack/index.html" },
+  { name: "Monkeytype Lite", url: "https://gaming-escape.github.io/public/assets/games/monkeytype-lite/index.html" },
+  { name: "Tomb of the Mask", url: "https://gaming-escape.github.io/public/assets/games/tomb-of-the-mask/index.html" },
+  { name: "There is no Game", url: "https://pisaucer.github.io/boredhtml/games/thereisnogame/repo/alternate/871000/test.html" },
+  { name: "Tiny Fishing", url: "https://geography-lessons-16.pro/g4m3s/tiny-fishing/game.html" },
+  { name: "Scrap Metal 1", url: "https://www.gamearter.com/game/scrap-metal/" },
+  { name: "Scrap Metal 2", url: "https://www.gamearter.com/game/scrap-metal-2/" },
+  { name: "Scrap Metal 3", url: "https://adfree3kh0.github.io/projects/scrapmetal/index.html" },
+  { name: "Scrap Metal 4", url: "https://www.gamearter.com/game/scrap-metal-4/" },
+  { name: "Scrap Metal 5", url: "https://www.gamearter.com/game/scrap-metal-5/" },
+  { name: "Scrap Metal 6", url: "https://www.gamearter.com/game/scrap-metal-6/" },
+  { name: "Breaking the bank", url: "https://mountain658.github.io/zbreakingthebank.html" },
+  { name: "Escaping the prison", url: "https://gaming-escape.github.io/public/assets/games/escaping-the-prison/index.html" },
+  { name: "Stealing the diamond", url: "https://gaming-escape.github.io/public/assets/games/stealing-the-diamond/index.html" },
+  { name: "Infiltrating the airship", url: "https://gaming-escape.github.io/public/assets/games/infiltrating-the-airship/index.html" },
+  { name: "Fleeing the complex", url: "https://gaming-escape.github.io/public/assets/games/fleeing-the-complex/index.html" }
+];
 
         const grid = document.getElementById('game-grid');
         const playerView = document.getElementById('player-view');
@@ -228,7 +334,6 @@
         function openGame(game) {
             titleLabel.innerText = game.name;
             titleLabel.style.color = '#4ade80'; 
-            // Create the embed element
             wrapper.innerHTML = `<embed id="active-game" src="${game.url}" type="text/html">`;
             playerView.style.display = 'flex';
         }
@@ -242,12 +347,11 @@
             const gameElement = document.getElementById('active-game');
             if (!gameElement) return;
 
-            // Target ONLY the embed element for fullscreen
             if (gameElement.requestFullscreen) {
                 gameElement.requestFullscreen();
-            } else if (gameElement.webkitRequestFullscreen) { /* Safari */
+            } else if (gameElement.webkitRequestFullscreen) { 
                 gameElement.webkitRequestFullscreen();
-            } else if (gameElement.msRequestFullscreen) { /* IE11 */
+            } else if (gameElement.msRequestFullscreen) { 
                 gameElement.msRequestFullscreen();
             }
         }
